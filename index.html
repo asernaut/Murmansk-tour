@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivan Aurora Tour — Авторские туры в Мурманск</title>
+<style>
+  :root {
+    --accent: #00a896;
+    --text: #111111;
+    --muted: #555555;
+    --border: #e0e0e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: #ffffff;
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* Шапка */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0;
+  }
+  .logo { font-weight: 700; font-size: 1.1rem; color: var(--text); }
+  .logo small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .btn-partner {
+    background: #ffffff; color: var(--text); border: 1px solid var(--text);
+    padding: 10px 16px; border-radius: 8px; cursor: pointer;
+    font-size: 0.9rem; display: flex; align-items: center; gap: 6px;
+  }
+  .btn-partner:hover { background: #f5f5f5; }
+
+  /* Hero */
+  .hero {
+    background: #ffffff; color: var(--text);
+    padding: 70px 0 60px; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); margin-bottom: 16px; color: var(--text); }
+  .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #ffffff; font-weight: 600;
+    padding: 14px 26px; border-radius: 10px; border: none; cursor: pointer;
+    font-size: 1rem;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-outline {
+    background: #ffffff; color: var(--text); font-weight: 600;
+    padding: 14px 26px; border-radius: 10px; border: 2px solid var(--text); cursor: pointer;
+    font-size: 1rem;
+  }
+  .btn-outline:hover { background: #f5f5f5; }
+
+  /* Преимущества */
+  .features { padding: 50px 0; background: #ffffff; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px;
+  }
+  .feature-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px;
+  }
+  .feature-card h3 { font-size: 1rem; margin-bottom: 8px; color: var(--text); }
+  .feature-card p { color: var(--muted); font-size: 0.92rem; }
+
+  /* Туры */
+  .tours { padding: 20px 0 60px; background: #ffffff; }
+  .section-title { text-align: center; margin-bottom: 8px; font-size: 1.5rem; color: var(--text); }
+  .section-sub { text-align: center; color: var(--muted); margin-bottom: 28px; }
+  .tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+  .tab {
+    padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border);
+    background: #ffffff; cursor: pointer; font-size: 0.9rem; color: var(--muted);
+  }
+  .tab.active { background: var(--text); color: #ffffff; border-color: var(--text); }
+  .tour-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .tour-card {
+    background: #ffffff; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border); display: flex; flex-direction: column;
+  }
+  .tour-img {
+    height: 160px; background: #f0f0f0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.85rem;
+  }
+  .tour-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+  .tour-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .badge {
+    background: #eef7f5; color: #067a6e; font-size: 0.75rem;
+    padding: 4px 9px; border-radius: 999px; font-weight: 600;
+  }
+  .tour-body h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+  .tour-body ul { list-style: none; margin-bottom: 14px; }
+  .tour-body li { font-size: 0.88rem; color: var(--muted); padding-left: 16px; position: relative; }
+  .tour-body li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+  .tour-price { font-weight: 700; margin-top: auto; margin-bottom: 10px; color: var(--text); }
+  .btn-tour {
+    background: var(--accent); color: #ffffff; font-weight: 600;
+    padding: 10px; border-radius: 8px; border: none; cursor: pointer;
+    width: 100%; font-size: 0.9rem;
+  }
+  .btn-tour:hover { filter: brightness(1.08); }
+
+  /* Индивидуальные */
+  .vip {
+    background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 45px 0; text-align: center;
+  }
+  .vip h2 { font-size: 1.4rem; margin-bottom: 10px; color: var(--text); }
+  .vip p { color: var(--muted); max-width: 560px; margin: 0 auto 20px; }
+  .vip-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-wa { background: #25d366; color: #ffffff; padding: 12px 22px; border-radius: 10px; font-weight: 600; }
+  .btn-tg { background: #229ed9; color: #ffffff; padding: 12px 22px; border-radius: 10px; font-weight: 600; }
+
+  /* B2B низ */
+  .b2b { padding: 50px 0; text-align: center; background: #ffffff; }
+  .b2b h2 { font-size: 1.4rem; margin-bottom: 18px; color: var(--text); }
+  .b2b-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .b2b-item { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; font-size: 0.92rem; color: var(--muted); }
+  .b2b-item strong { display: block; color: var(--text); margin-bottom: 6px; }
+
+  /* Подвал */
+  footer { background: #ffffff; color: var(--muted); padding: 30px 0; font-size: 0.9rem; border-top: 1px solid var(--border); }
+  footer .container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+  footer strong { color: var(--text); }
+  footer a { color: var(--accent); }
+
+  /* Модальное окно */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #ffffff; border-radius: 16px; max-width: 420px; width: 100%;
+    padding: 26px; position: relative; border: 1px solid var(--border);
+  }
+  .modal h2 { font-size: 1.2rem; margin-bottom: 8px; color: var(--text); }
+  .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+  .modal input {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 1rem; margin-bottom: 10px; color: var(--text); background: #ffffff;
+  }
+  .modal input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .modal .btn-primary { width: 100%; }
+  .modal .hint { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 12px; }
+  .modal .hint a { color: var(--accent); }
+  .modal-close {
+    position: absolute; top: 12px; right: 14px; background: none; border: none;
+    font-size: 1.4rem; cursor: pointer; color: var(--muted); line-height: 1;
+  }
+  .error-msg { color: #d64545; font-size: 0.85rem; margin-bottom: 10px; display: none; }
+  .error-msg.show { display: block; }
+
+  /* Кабинет партнёра */
+  .partner-panel { display: none; }
+  .partner-panel.open { display: block; }
+  .partner-links { display: flex; flex-direction: column; gap: 10px; }
+  .partner-link {
+    display: flex; align-items: center; gap: 10px;
+    background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; font-size: 0.9rem; font-weight: 500; color: var(--text);
+    transition: background .2s;
+  }
+  .partner-link:hover { background: #f5f5f5; }
+  .partner-link .icon { font-size: 1.1rem; }
+</style>
+</head>
+<body>
+
+<!-- Шапка -->
+<header>
+  <div class="container header-inner">
+    <div class="logo">Ivan Aurora Tour <small>Мурманск • 69° с. ш.</small></div>
+    <button class="btn-partner" onclick="openModal()">🔒 Вход для партнёров</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1>Авторские туры в Мурманск и Арктику от принимающей стороны</h1>
+    <p>Северное сияние, киты в Баренцевом море, Териберка и Хибины. Работаем напрямую без посредников.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('tours').scrollIntoView({behavior:'smooth'})">Подобрать тур</button>
+      <button class="btn-outline" onclick="openModal()">Турагентствам: цены нетто</button>
+    </div>
+  </div>
+</section>
+
+<!-- Преимущества -->
+<section class="features">
+  <div class="container features-grid">
+    <div class="feature-card"><h3>Въезд без виз</h3><p>Гражданам Казахстана не нужна виза — достаточно удостоверения личности или паспорта.</p></div>
+    <div class="feature-card"><h3>Своя база в Мурманске</h3><p>Собственный транспорт, проверенные гиды и прямой выход в море без наценок посредников.</p></div>
+    <div class="feature-card"><h3>Круглый год</h3><p>С августа по апрель — охота за сиянием, с мая по октябрь — выходы к китам в Баренцево море.</p></div>
+    <div class="feature-card"><h3>Всё включено</h3><p>Трансферы из аэропорта, проживание, питание, входные билеты и страховка.</p></div>
+  </div>
+</section>
+
+<!-- Туры -->
+<section class="tours container" id="tours">
+  <h2 class="section-title">Каталог туров</h2>
+  <p class="section-sub">Выберите сезон — покажем подходящие программы</p>
+  <div class="tabs">
+    <button class="tab active" data-season="winter">Зима и Весна (Дек – Апр)</button>
+    <button class="tab" data-season="summer">Лето и Киты (Май – Авг)</button>
+    <button class="tab" data-season="autumn">Золотая осень (Сен – Ноя)</button>
+  </div>
+  <div class="tour-grid" id="tourGrid"></div>
+</section>
+
+<!-- Индивидуальные -->
+<section class="vip">
+  <div class="container">
+    <h2>Индивидуальные и VIP-туры</h2>
+    <p>Нужен маршрут под ваши даты или корпоративный выезд? Составим программу за 1 день.</p>
+    <div class="vip-actions">
+      <a class="btn-wa" href="https://wa.me/79537583110?text=Здравствуйте!%20Интересует%20индивидуальный%20тур" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn-tg" href="https://t.me/murmamsktrip" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+
+<!-- B2B низ -->
+<section class="b2b">
+  <div class="container">
+    <h2>Сотрудничество с турагентствами и туроператорами</h2>
+    <div class="b2b-list">
+      <div class="b2b-item"><strong>Комиссия от 12% до 20%</strong>Цены нетто для агентов.</div>
+      <div class="b2b-item"><strong>White Label</strong>Готовые презентации туров без наших контактов для ваших туристов.</div>
+      <div class="b2b-item"><strong>Фото и видео</strong>Reels и материалы для ваших соцсетей.</div>
+    </div>
+    <button class="btn-primary" onclick="openModal()">Открыть доступ к ценам нетто</button>
+  </div>
+</section>
+
+<!-- Подвал -->
+<footer>
+  <div class="container">
+    <div>
+      <div><strong>Ivan Aurora Tour</strong></div>
+      <div>Россия, г. Мурманск</div>
+      <div>ИП / ООО, ИНН • Реестровый номер туроператора</div>
+    </div>
+    <div>
+      <div>Телефон: <a href="tel:+79537583110">+7 953 758-31-10</a></div>
+      <div><a href="https://wa.me/79537583110" target="_blank" rel="noopener">WhatsApp</a> • <a href="https://t.me/murmamsktrip" target="_blank" rel="noopener">Telegram</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="partnerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <div id="pinScreen">
+      <h2>Вход для партнёров</h2>
+      <p>Введите код доступа, который выдали на стенде.</p>
+      <div class="error-msg" id="pinError">Неверный код. Попробуйте ещё раз.</div>
+      <input type="password" id="pinInput" placeholder="Код доступа" inputmode="numeric" autocomplete="off">
+      <button class="btn-primary" onclick="checkPin()">Войти</button>
+      <div class="hint">Нет кода? <a href="https://wa.me/79537583110?text=Здравствуйте!%20Хочу%20получить%20код%20доступа%20для%20партнёров" target="_blank" rel="noopener">Запросить в WhatsApp</a></div>
+    </div>
+
+    <div id="partnerPanel" class="partner-panel">
+      <h2>Кабинет партнёра</h2>
+      <p>Материалы и цены нетто. Ссылки ведут на Google Диск.</p>
+      <div class="partner-links">
+        <a class="partner-link" href="https://drive.google.com/uc?export=download&id=1AAp8ZI7bCoWsTM6Kw9ZP6FTZK9c9vBwo" target="_blank" rel="noopener"><span class="icon">📄</span> Прайс Нетто: Лето–Осень</a>
+        <a class="partner-link" href="ССЫЛКА_НА_ПРАЙС_ЗИМА_ВЕСНА" target="_blank" rel="noopener"><span class="icon">📄</span> Прайс Нетто: Зима–Весна</a>
+        <a class="partner-link" href="ССЫЛКА_НА_КАТАЛОГ_WHITE_LABEL" target="_blank" rel="noopener"><span class="icon">📁</span> Каталог программ без логотипов</a>
+        <a class="partner-link" href="ССЫЛКА_НА_ФОТО_ВИДЕО" target="_blank" rel="noopener"><span class="icon">🎬</span> Фото и видео (Reels) для соцсетей</a>
+        <a class="partner-link" href="https://t.me/murmamsktrip" target="_blank" rel="noopener"><span class="icon">💬</span> Прямой чат с B2B-куратором (Telegram)</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const TOURS = {
+    winter: [
+      { title: "Сияние Териберки", days: "4 дня / 3 ночи", format: "Мини-группа",
+        points: ["Охота за северным сиянием", "Териберка и Батарейский водопад", "Снегоходы по тундре", "Оленья ферма"],
+        price: "от 42 000 ₽", img: "Фото: сияние" },
+      { title: "Хибины: зимняя сказка", days: "5 дней / 4 ночи", format: "Мини-группа",
+        points: ["Горнолыжный Кировск", "Хибины и ущелье Рамзая", "Саамская деревня", "Хаски-парк"],
+        price: "от 48 000 ₽", img: "Фото: Хибины" },
+      { title: "Мурманск + Сияние", days: "3 дня / 2 ночи", format: "Индивидуально",
+        points: ["Обзорная по Мурманску", "Алеша и маяк", "Вечерняя охота за сиянием", "Крабовый ужин"],
+        price: "от 28 000 ₽", img: "Фото: Мурманск" }
+    ],
+    summer: [
+      { title: "Киты Баренцева моря", days: "4 дня / 3 ночи", format: "Мини-группа",
+        points: ["Морская прогулка к китам", "Териберка летом", "Пляж Драконьи яйца", "Свежие морепродукты"],
+        price: "от 55 000 ₽", img: "Фото: киты" },
+      { title: "Арктическое лето", days: "5 дней / 4 ночи", format: "Мини-группа",
+        points: ["Полярный день", "Киты и тюлени", "Териберка и водопады", "Рыбалка в Баренцевом море"],
+        price: "от 62 000 ₽", img: "Фото: лето" },
+      { title: "Мурманск для всей семьи", days: "3 дня / 2 ночи", format: "Индивидуально",
+        points: ["Морская прогулка", "Музей военно-морского флота", "Крабовая ферма", "Городские легенды"],
+        price: "от 35 000 ₽", img: "Фото: семья" }
+    ],
+    autumn: [
+      { title: "Золотая Териберка", days: "4 дня / 3 ночи", format: "Мини-группа",
+        points: ["Осенние пейзажи", "Батарейский водопад", "Сейды и легенды", "Дегустация морепродуктов"],
+        price: "от 39 000 ₽", img: "Фото: осень" },
+      { title: "Сияние и осень", days: "5 дней / 4 ночи", format: "Мини-группа",
+        points: ["Первое сияние сезона", "Териберка", "Хибины", "Саамские традиции"],
+        price: "от 46 000 ₽", img: "Фото: сияние осенью" },
+      { title: "Мурманск + Кировск", days: "3 дня / 2 ночи", format: "Индивидуально",
+        points: ["Обзорная по Мурманску", "Кировск и Хибины", "Осенняя тундра", "Ужин с крабом"],
+        price: "от 32 000 ₽", img: "Фото: Кировск" }
+    ]
+  };
+
+  const WHATSAPP_NUMBER = "79537583110";
+
+  function renderTours(season) {
+    const grid = document.getElementById("tourGrid");
+    grid.innerHTML = TOURS[season].map(t => `
+      <div class="tour-card">
+        <div class="tour-img">${t.img}</div>
+        <div class="tour-body">
+          <div class="tour-badges">
+            <span class="badge">${t.days}</span>
+            <span class="badge">${t.format}</span>
+          </div>
+          <h3>${t.title}</h3>
+          <ul>${t.points.map(p => `<li>${p}</li>`).join("")}</ul>
+          <div class="tour-price">${t.price}</div>
+          <button class="btn-tour" onclick="requestTour('${t.title.replace(/'/g, "\\'")}')">Узнать подробнее</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function requestTour(title) {
+    const text = encodeURIComponent(`Здравствуйте! Интересует тур «${title}». Подскажите подробности.`);
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+  }
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      renderTours(tab.dataset.season);
+    });
+  });
+  renderTours("winter");
+
+  const PIN = "2027";
+  const modal = document.getElementById("partnerModal");
+  const pinScreen = document.getElementById("pinScreen");
+  const partnerPanel = document.getElementById("partnerPanel");
+  const pinInput = document.getElementById("pinInput");
+  const pinError = document.getElementById("pinError");
+
+  function openModal() {
+    modal.classList.add("open");
+    pinScreen.style.display = "block";
+    partnerPanel.classList.remove("open");
+    pinInput.value = "";
+    pinError.classList.remove("show");
+    setTimeout(() => pinInput.focus(), 100);
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+  }
+  function checkPin() {
+    if (pinInput.value.trim() === PIN) {
+      pinScreen.style.display = "none";
+      partnerPanel.classList.add("open");
+    } else {
+      pinError.classList.add("show");
+      pinInput.value = "";
+      pinInput.focus();
+    }
+  }
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeModal();
+  });
+  pinInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") checkPin();
+  });
+</script>
+</body>
+</html>
