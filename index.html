@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ivan Aurora Tour — Авторские туры в Мурманск</title>
+<title>Ivan Aurora Tour — Авторские экскурсии в Мурманске</title>
 <style>
   :root {
     --accent: #00a896;
@@ -74,7 +74,7 @@
   .feature-card h3 { font-size: 1rem; margin-bottom: 8px; color: var(--text); }
   .feature-card p { color: var(--muted); font-size: 0.92rem; }
 
-  /* Туры */
+  /* Экскурсии */
   .tours { padding: 20px 0 60px; background: #ffffff; }
   .section-title { text-align: center; margin-bottom: 8px; font-size: 1.5rem; color: var(--text); }
   .section-sub { text-align: center; color: var(--muted); margin-bottom: 28px; }
@@ -190,10 +190,10 @@
 <!-- Hero -->
 <section class="hero">
   <div class="container">
-    <h1>Авторские туры в Мурманск и Арктику от принимающей стороны</h1>
-    <p>Северное сияние, киты в Баренцевом море, Териберка и Хибины. Работаем напрямую без посредников.</p>
+    <h1>Авторские экскурсии в Мурманске и Арктике</h1>
+    <p>Северное сияние, киты в Баренцевом море, Териберка и Хибины. Экскурсии без ночёвок — до 24 часов.</p>
     <div class="hero-actions">
-      <button class="btn-primary" onclick="document.getElementById('tours').scrollIntoView({behavior:'smooth'})">Подобрать тур</button>
+      <button class="btn-primary" onclick="document.getElementById('tours').scrollIntoView({behavior:'smooth'})">Подобрать экскурсию</button>
       <button class="btn-outline" onclick="openModal()">Турагентствам: цены нетто</button>
     </div>
   </div>
@@ -205,13 +205,13 @@
     <div class="feature-card"><h3>Въезд без виз</h3><p>Гражданам Казахстана не нужна виза — достаточно удостоверения личности или паспорта.</p></div>
     <div class="feature-card"><h3>Своя база в Мурманске</h3><p>Собственный транспорт, проверенные гиды и прямой выход в море без наценок посредников.</p></div>
     <div class="feature-card"><h3>Круглый год</h3><p>С августа по апрель — охота за сиянием, с мая по октябрь — выходы к китам в Баренцево море.</p></div>
-    <div class="feature-card"><h3>Всё включено</h3><p>Трансферы из аэропорта, проживание, питание, входные билеты и страховка.</p></div>
+    <div class="feature-card"><h3>Что входит в стоимость экскурсии</h3><p>Сопровождение гида, комфортабельный транспорт по маршруту, входные билеты на локации.</p></div>
   </div>
 </section>
 
-<!-- Туры -->
+<!-- Экскурсии -->
 <section class="tours container" id="tours">
-  <h2 class="section-title">Каталог туров</h2>
+  <h2 class="section-title">Каталог экскурсий</h2>
   <p class="section-sub">Выберите сезон — покажем подходящие программы</p>
   <div class="tabs">
     <button class="tab active" data-season="winter">Зима и Весна (Дек – Апр)</button>
@@ -224,10 +224,10 @@
 <!-- Индивидуальные -->
 <section class="vip">
   <div class="container">
-    <h2>Индивидуальные и VIP-туры</h2>
+    <h2>Индивидуальные экскурсии</h2>
     <p>Нужен маршрут под ваши даты или корпоративный выезд? Составим программу за 1 день.</p>
     <div class="vip-actions">
-      <a class="btn-wa" href="https://wa.me/79537583110?text=Здравствуйте!%20Интересует%20индивидуальный%20тур" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn-wa" href="https://wa.me/79537583110?text=Здравствуйте!%20Интересует%20индивидуальная%20экскурсия" target="_blank" rel="noopener">Написать в WhatsApp</a>
       <a class="btn-tg" href="https://t.me/murmamsktrip" target="_blank" rel="noopener">Написать в Telegram</a>
     </div>
   </div>
@@ -236,10 +236,10 @@
 <!-- B2B низ -->
 <section class="b2b">
   <div class="container">
-    <h2>Сотрудничество с турагентствами и туроператорами</h2>
+    <h2>Сотрудничество с турагентствами</h2>
     <div class="b2b-list">
       <div class="b2b-item"><strong>Комиссия от 12% до 20%</strong>Цены нетто для агентов.</div>
-      <div class="b2b-item"><strong>White Label</strong>Готовые презентации туров без наших контактов для ваших туристов.</div>
+      <div class="b2b-item"><strong>White Label</strong>Готовые презентации экскурсий без наших контактов для ваших клиентов.</div>
       <div class="b2b-item"><strong>Фото и видео</strong>Reels и материалы для ваших соцсетей.</div>
     </div>
     <button class="btn-primary" onclick="openModal()">Открыть доступ к ценам нетто</button>
@@ -252,7 +252,7 @@
     <div>
       <div><strong>Ivan Aurora Tour</strong></div>
       <div>Россия, г. Мурманск</div>
-      <div>ИП / ООО, ИНН • Реестровый номер туроператора</div>
+      <div>ИП, ИНН • Патент на экскурсионные услуги</div>
     </div>
     <div>
       <div>Телефон: <a href="tel:+79537583110">+7 953 758-31-10</a></div>
@@ -292,35 +292,35 @@
 <script>
   const TOURS = {
     winter: [
-      { title: "Сияние Териберки", days: "4 дня / 3 ночи", format: "Мини-группа",
+      { title: "Сияние Териберки", days: "4 дня", format: "Мини-группа",
         points: ["Охота за северным сиянием", "Териберка и Батарейский водопад", "Снегоходы по тундре", "Оленья ферма"],
         price: "от 42 000 ₽", img: "Фото: сияние" },
-      { title: "Хибины: зимняя сказка", days: "5 дней / 4 ночи", format: "Мини-группа",
+      { title: "Хибины: зимняя сказка", days: "5 дней", format: "Мини-группа",
         points: ["Горнолыжный Кировск", "Хибины и ущелье Рамзая", "Саамская деревня", "Хаски-парк"],
         price: "от 48 000 ₽", img: "Фото: Хибины" },
-      { title: "Мурманск + Сияние", days: "3 дня / 2 ночи", format: "Индивидуально",
+      { title: "Мурманск + Сияние", days: "3 дня", format: "Индивидуально",
         points: ["Обзорная по Мурманску", "Алеша и маяк", "Вечерняя охота за сиянием", "Крабовый ужин"],
         price: "от 28 000 ₽", img: "Фото: Мурманск" }
     ],
     summer: [
-      { title: "Киты Баренцева моря", days: "4 дня / 3 ночи", format: "Мини-группа",
+      { title: "Киты Баренцева моря", days: "4 дня", format: "Мини-группа",
         points: ["Морская прогулка к китам", "Териберка летом", "Пляж Драконьи яйца", "Свежие морепродукты"],
         price: "от 55 000 ₽", img: "Фото: киты" },
-      { title: "Арктическое лето", days: "5 дней / 4 ночи", format: "Мини-группа",
+      { title: "Арктическое лето", days: "5 дней", format: "Мини-группа",
         points: ["Полярный день", "Киты и тюлени", "Териберка и водопады", "Рыбалка в Баренцевом море"],
         price: "от 62 000 ₽", img: "Фото: лето" },
-      { title: "Мурманск для всей семьи", days: "3 дня / 2 ночи", format: "Индивидуально",
+      { title: "Мурманск для всей семьи", days: "3 дня", format: "Индивидуально",
         points: ["Морская прогулка", "Музей военно-морского флота", "Крабовая ферма", "Городские легенды"],
         price: "от 35 000 ₽", img: "Фото: семья" }
     ],
     autumn: [
-      { title: "Золотая Териберка", days: "4 дня / 3 ночи", format: "Мини-группа",
+      { title: "Золотая Териберка", days: "4 дня", format: "Мини-группа",
         points: ["Осенние пейзажи", "Батарейский водопад", "Сейды и легенды", "Дегустация морепродуктов"],
         price: "от 39 000 ₽", img: "Фото: осень" },
-      { title: "Сияние и осень", days: "5 дней / 4 ночи", format: "Мини-группа",
+      { title: "Сияние и осень", days: "5 дней", format: "Мини-группа",
         points: ["Первое сияние сезона", "Териберка", "Хибины", "Саамские традиции"],
         price: "от 46 000 ₽", img: "Фото: сияние осенью" },
-      { title: "Мурманск + Кировск", days: "3 дня / 2 ночи", format: "Индивидуально",
+      { title: "Мурманск + Кировск", days: "3 дня", format: "Индивидуально",
         points: ["Обзорная по Мурманску", "Кировск и Хибины", "Осенняя тундра", "Ужин с крабом"],
         price: "от 32 000 ₽", img: "Фото: Кировск" }
     ]
@@ -348,7 +348,7 @@
   }
 
   function requestTour(title) {
-    const text = encodeURIComponent(`Здравствуйте! Интересует тур «${title}». Подскажите подробности.`);
+    const text = encodeURIComponent(`Здравствуйте! Интересует экскурсия «${title}». Подскажите подробности.`);
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
   }
 
